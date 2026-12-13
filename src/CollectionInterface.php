@@ -2,26 +2,15 @@
 
 namespace Dashifen\Collection;
 
-use Iterator;
 use ArrayAccess;
+use IteratorAggregate;
 
-interface CollectionInterface extends Iterator, ArrayAccess
+interface CollectionInterface extends IteratorAggregate, ArrayAccess
 {
   /**
-   * getCollection
-   *
-   * Returns the entire collection.
-   *
-   * @return array
-   */
-  public function getCollection(): array;
-  
-  /**
-   * resetCollection
-   *
    * Resets the entire collection.
    *
    * @return void
    */
-  public function resetCollection(): void;
+  public function reset(): void;
 }
