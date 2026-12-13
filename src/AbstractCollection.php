@@ -2,95 +2,35 @@
 
 namespace Dashifen\Collection;
 
+use Traversable;
+use ArrayIterator;
+
 abstract class AbstractCollection implements CollectionInterface
 {
-  protected array $collection = [];
+  protected(set) array $collection = [];
   
   /**
-   * getCollection
-   *
-   * Returns the entire collection.
-   *
-   * @return array
-   */
-  public function getCollection(): array
-  {
-    return $this->collection;
-  }
-  
-  /**
-   * resetCollection
-   *
    * Resets the entire collection.
    *
    * @return void
    */
-  public function resetCollection(): void
+  public function reset(): void
   {
     $this->collection = [];
   }
   
   /**
-   * current
+   * Returns an iterator allowing us to use the object in a foreach loop and
+   * access items in its collection.
    *
-   * Returns the value at the current index in our collection.
-   *
-   * @return mixed
+   * @return Traversable
    */
-  public function current(): mixed
+  public function getIterator(): Traversable
   {
-    return current($this->collection);
+    return new ArrayIterator($this->collection);
   }
   
   /**
-   * next
-   *
-   * Moves to the next index within the collection
-   */
-  public function next(): void
-  {
-    next($this->collection);
-  }
-  
-  /**
-   * key
-   *
-   * Returns the current index within the collection.
-   *
-   * @return int|string|null
-   */
-  public function key(): int|string|null
-  {
-    return key($this->collection);
-  }
-  
-  /**
-   * valid
-   *
-   * Returns true if the current index is valid.
-   *
-   * @return bool
-   */
-  public function valid(): bool
-  {
-    return ($key = $this->key()) !== null && $key !== false;
-  }
-  
-  /**
-   * rewind
-   *
-   * Moves back to the beginning of the collection.
-   *
-   * @return void
-   */
-  public function rewind(): void
-  {
-    reset($this->collection);
-  }
-  
-  /**
-   * offsetExists
-   *
    * Returns true if the specified index exists within the collection.
    *
    * @param mixed $offset
@@ -103,8 +43,6 @@ abstract class AbstractCollection implements CollectionInterface
   }
   
   /**
-   * offsetGet
-   *
    * Returns the value at the specified index within the collection.
    *
    * @param mixed $offset
@@ -117,8 +55,6 @@ abstract class AbstractCollection implements CollectionInterface
   }
   
   /**
-   * offsetSet
-   *
    * Adds the value to the collection at the specified index.
    *
    * @param mixed $offset
@@ -136,8 +72,6 @@ abstract class AbstractCollection implements CollectionInterface
   }
   
   /**
-   * offsetUnset
-   *
    * Removes the specified index from the collection.
    *
    * @param mixed $offset
