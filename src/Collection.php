@@ -3,9 +3,13 @@
 namespace Dashifen\Collection;
 
 use Traversable;
-use ArrayIterator;
 
-abstract class AbstractCollection implements CollectionInterface
+/**
+ * You can use this collection immediately in your project.  Or, you can
+ * extend it, especially if your IDE can type-hint the information that you
+ * are collecting in the $collection property.
+ */
+class Collection implements CollectionInterface
 {
   protected(set) array $collection = [];
   
@@ -20,14 +24,16 @@ abstract class AbstractCollection implements CollectionInterface
   }
   
   /**
-   * Returns an iterator allowing us to use the object in a foreach loop and
-   * access items in its collection.
+   * Yields the values within the array, which avoids using more memory, e.g.
+   * with an ArrayIterator object.
    *
    * @return Traversable
    */
   public function getIterator(): Traversable
   {
-    return new ArrayIterator($this->collection);
+    foreach ($this->collection as $key => $value) {
+      yield $key => $value;
+    }
   }
   
   /**
