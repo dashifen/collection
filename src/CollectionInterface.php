@@ -7,6 +7,8 @@ use IteratorAggregate;
 
 interface CollectionInterface extends IteratorAggregate, ArrayAccess
 {
+  protected(set) array $collection { get; }
+  
   /**
    * Resets the entire collection.
    *
