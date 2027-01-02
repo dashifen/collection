@@ -8,51 +8,27 @@ An abstract object from which concrete collections can be built.
 
 ## Usage
 
-Included herein is an abstract class, `AbstractCollection` which implements 
-a `CollectionInterface`.  That interface extends both `Iterator` and 
-`ArrayAccess`, the methods of which are implemented by `AbstractCollection`. 
-Thus, extending this object for your own purposes will allow you to create your
-own collection that responds like an array within `foreach` loops and can be 
-accessed using the `[]` operator.
+The `CollectionInterface` extends the following core interfaces:
 
-### Example
+1. `ArrayAccess` providing access to the interior of the object as if it were an array.
+2. `Countable` so that using `sizeof` or `count` on the object works as one would expect.
+3. `IteratorAccess` so that you can use them in `foreach` loops.
 
-While the `AbstractCollection` object implements all of the methods of its 
-interface, it may be beneficial to override some of them in order to type hint
-parameters and return values throughout.  In the following example, we assume
-a `Movie` object has been defined and that the indices within our collection
-of movies are their titles, i.e. the collection is an associative array.
+It also declares the following methods:
 
-```php
-class MovieCollection implements AbstractCollection 
-{
-    public function current(): Movie 
-    {
-        return current($this->collection);
-    }
+1. `checkCollectability` which throws a `CollectionException` if an item isn't collectable within a given collection.  For example, if you're making a collection birthdays, this method could throw an exception if it encounters something other than a `DateTimeImmutable` object.
+2. `reset` which simply resets the internal collection to an empty array.
 
-    public function key(): ?string 
-    {
-        return key($this->collection);
-    }
+There are also two abstract objects...
 
-    public function valid(): bool 
-    {
-        return is_string($this->key());
-    }
+### AbstractCollection
 
-    public function offsetGet ($offset): ?Movie
-    {
-        return $this->collection[$offset] ?? null;
-    }
+The `AbstractCollection` defines all of the methods required by our three core interfaces as well as the `reset` method.  However, it declares `checkCollectability` abstract forcing concrete extensions to determine what is or is not collectable within a given collection.  It also calls this method in `offsetSet`, required by the `ArrayAccess` interface, to be sure that only collectable items are valid.
 
-    public function offsetSet ($offset, $value): void
-    {
-        if (!($value instanceof Movie)) {
-            throw new Exception('Collection value must be a Movie');
-        }
+When constructed, this object can be seeded with an array of items.  The constructor will silently discard any of them that are not collectable.  If you want to throw an exception during instantiation when things aren't collectable, that's where the other object comes in.
 
-        $this->collection[$offset] = $value;
-    }
-}
-```
+### AbstractStrictCollection
+
+The strict collection is the same as the prior object except it will throw a `CollectionException` during instantiation if it encounters an uncollectable item.
+
+
