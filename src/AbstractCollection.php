@@ -129,6 +129,11 @@ abstract class AbstractCollection implements CollectionInterface
     unset($this->items[$offset]);
   }
   
+  /**
+   * Returns the number of items in our collection.
+   *
+   * @return int
+   */
   public function count(): int
   {
     return sizeof($this->items);
